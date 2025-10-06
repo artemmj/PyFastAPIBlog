@@ -6,6 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from loguru import logger
 
 from app.auth.router import router as router_auth
+from app.api.router import router as router_api
 
 
 @asynccontextmanager
@@ -53,6 +54,7 @@ def create_app() -> FastAPI:
 
     # Регистрация роутеров
     register_routers(app)
+    app.include_router(router_api)
 
     return app
 
